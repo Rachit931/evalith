@@ -1,0 +1,62 @@
+name: Feature request
+description: Propose a metric, adapter, reporter, or other capability.
+title: "[feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check `docs/roadmap.md` first. Proposals that fit an existing
+        phase are easiest to accept. Read `docs/architecture.md` before
+        proposing new core abstractions.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Evaluator or metric
+        - Execution trace or capture
+        - Dataset management
+        - Framework adapter
+        - Reporting or CLI
+        - Reliability or benchmarking
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not measure or do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the interface you imagine. Note whether it is deterministic or judge-based.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting references
+      description: Papers, framework documentation, or prior implementations. Do not paste large copyrighted excerpts.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This request is framework-independent, or states the optional extra it needs.
+          required: true
+        - label: I am not asking Evalith to host models, store credentials, or execute untrusted code.
+          required: true

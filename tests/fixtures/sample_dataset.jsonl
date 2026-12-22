@@ -1,0 +1,3 @@
+# Fixture dataset used by integration tests.
+{"id": "cap-fr", "input": "capital of France", "expected_output": "Paris", "metadata": {"expected_tools": ["search"], "max_steps": 3, "max_duration_ms": 5000, "max_total_tokens": 5000}}
+{"id": "cap-it", "input": "capital of Italy", "expected_output": "Rome", "metadata": {"expected_tools": ["search"], "max_steps": 3, "max_duration_ms": 5000, "max_total_tokens": 5000}}

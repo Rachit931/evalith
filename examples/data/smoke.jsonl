@@ -1,0 +1,5 @@
+# A small dataset for examples/basic_evaluation.py.
+# Lines starting with # are ignored by evalith.datasets.load_jsonl.
+{"id": "case-1", "input": "capital of France", "expected_output": "Answer: results for capital of France", "metadata": {"max_steps": 5, "max_duration_ms": 5000, "max_total_tokens": 5000, "expected_tools": ["search"], "expected_tool_arguments": {"search": {"query": "capital of France"}}}}
+{"id": "case-2", "input": "population of Tokyo", "expected_output": "Answer: results for population of Tokyo", "metadata": {"max_steps": 5, "max_duration_ms": 5000, "max_total_tokens": 5000, "expected_tools": ["search"]}}
+{"id": "case-3-deliberate-failure", "input": "tallest mountain", "expected_output": "Everest", "metadata": {"max_steps": 5, "max_duration_ms": 5000, "max_total_tokens": 5000, "expected_tools": ["search"]}}

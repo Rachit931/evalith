@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a defect in Evalith's code, models, or documentation.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include API keys, tokens, or
+        private trace data. Security vulnerabilities belong in the process
+        described in SECURITY.md, not in a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: Evalith version or commit
+      placeholder: 0.1.0, or the commit hash
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the defect and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: >
+        A small snippet or dataset excerpt that reproduces the problem. Remove
+        secrets and private data first.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and traceback
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues before opening this one.
+          required: true
+        - label: I removed credentials and private data from this report.
+          required: true
