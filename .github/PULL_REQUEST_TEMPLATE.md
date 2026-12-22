@@ -14,7 +14,7 @@ Closes #
 
 ## How it was verified
 
-<!-- Commands run, and any manual checks. Do not claim CI passing before it runs. -->
+<!-- Commands run, and any manual checks. -->
 
 ```bash
 pytest

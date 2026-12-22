@@ -15,12 +15,11 @@ well-tested changes that fit the existing architecture.
 ## Development setup
 
 ```bash
-git clone https://github.com/evalith/evalith.git
+git clone https://github.com/Rachit931/evalith.git
 cd evalith
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pre-commit install
 ```
 
 With [uv](https://docs.astral.sh/uv/):
@@ -41,7 +40,9 @@ ruff format --check .
 mypy
 ```
 
-CI runs the same commands on Python 3.12 and 3.13.
+These commands must pass locally before a pull request is merged. No CI
+workflow is configured, so reviewers rely on the commands and results recorded
+in the pull request.
 
 ## Code guidelines
 

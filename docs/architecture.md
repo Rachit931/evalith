@@ -178,8 +178,8 @@ classDiagram
 
 - `passed` is separate from `score` because a graded score and a threshold are
   different facts. A metric can report a score without gating a run.
-- `failure.reason` is a stable code, not prose, so CI and analysis can group
-  failures without parsing messages.
+- `failure.reason` is a stable code, not prose, so downstream tooling and
+  analysis can group failures without parsing messages.
 - `evidence` holds truncated previews and structured data. Truncation is
   deliberate: reports must stay readable.
 - A passing result may not carry failure information (enforced by validation).

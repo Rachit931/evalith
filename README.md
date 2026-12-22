@@ -5,7 +5,6 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange.svg)](docs/roadmap.md)
-[![CI](https://github.com/Rachit931/evalith/actions/workflows/tests.yml/badge.svg)](https://github.com/Rachit931/evalith/actions/workflows/tests.yml)
 
 Evalith is an open-source, modular evaluation framework for testing,
 benchmarking, diagnosing, and improving AI agents. It evaluates both **what** an
@@ -92,7 +91,7 @@ Evalith aims to provide a small, well-defined core:
 3. An **evaluator abstraction** that supports deterministic checks today and
    judge-based checks later, without changing the engine.
 4. **Structured, evidence-backed results** that can be compared between runs.
-5. **Reporting** that a human or CI pipeline can consume.
+5. **Reporting** that a human or downstream tooling can consume.
 
 The project intentionally does not bundle an agent runtime, an LLM SDK, or a
 tracing backend. Those belong in adapters and integrations, so the core stays
@@ -132,8 +131,7 @@ for evaluators, adapters, and reporters) rather than a monolith.
   Markdown.
 - **Adapter seam.** A runtime-checkable adapter protocol and registry for future
   framework integrations.
-- **Quality gates.** Strict typing, Ruff, pytest with branch coverage, and a
-  GitHub Actions workflow.
+- **Quality gates.** Strict typing, Ruff, and pytest with branch coverage.
 
 ### Not implemented yet
 
@@ -142,7 +140,7 @@ for evaluators, adapters, and reporters) rather than a monolith.
   SDK.
 - Reliability metrics computed across repeated runs (`n` replicates, variance,
   flake detection).
-- Benchmark suites, regression comparison between reports, and CI annotations.
+- Benchmark suites and regression comparison between reports.
 - A CLI, a plugin entry-point system, and observability exporters.
 - Any claim of production readiness.
 
@@ -233,7 +231,6 @@ evalith/
 ├── SECURITY.md
 ├── CHANGELOG.md
 ├── .editorconfig
-├── .pre-commit-config.yaml
 ├── src/
 │   └── evalith/
 │       ├── __init__.py
@@ -277,10 +274,7 @@ evalith/
 │   ├── evaluation-methodology.md
 │   └── roadmap.md
 └── .github/
-    ├── ISSUE_TEMPLATE/
-    ├── PULL_REQUEST_TEMPLATE.md
-    └── workflows/
-        └── tests.yml
+    └── PULL_REQUEST_TEMPLATE.md
 ```
 
 Planned packages that do **not** exist yet: `evalith.benchmarks`,
@@ -543,8 +537,6 @@ Adapters convert; they do not evaluate.
 - **pytest** + **pytest-asyncio** for tests, **pytest-cov** for branch coverage.
 - **Ruff** for linting and formatting.
 - **MyPy** in strict mode for static analysis.
-- **pre-commit** for local quality gates.
-- **GitHub Actions** for CI on Python 3.12 and 3.13.
 
 No agent framework, LLM SDK, or database is required by the core.
 
@@ -556,7 +548,6 @@ cd evalith
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-pre-commit install
 ```
 
 Run the checks:
@@ -567,12 +558,10 @@ pytest --cov=evalith --cov-report=term-missing
 ruff check .                             # lint
 ruff format --check .                    # formatting
 mypy                                     # static types
-pre-commit run --all-files               # everything above
 ```
 
-CI runs `ruff check .`, `ruff format --check .`, `mypy`, and `pytest` on Python
-3.12 and 3.13. The workflow file is
-[`.github/workflows/tests.yml`](.github/workflows/tests.yml).
+These commands are run manually; no CI workflow is configured in this
+repository. Run them on Python 3.12 or 3.13 before opening a pull request.
 
 ## Configuration
 
@@ -613,7 +602,7 @@ Phases are sequential in intent; each lists its dependencies. Full detail in
 | 4 | LLM-based evaluators and judge reliability | Not started |
 | 5 | Benchmarking and regression testing | Not started |
 | 6 | Framework adapters | Not started |
-| 7 | Reporting, observability, and CI integration | Partially complete — JSON/Markdown reports exist; exporters and CI annotations pending |
+| 7 | Reporting and observability | Partially complete — JSON/Markdown reports exist; exporters pending |
 
 ## Contributing
 

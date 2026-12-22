@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial project scaffold: `src` layout, Hatchling build backend, Ruff, MyPy,
-  pytest, and pre-commit configuration.
+  and pytest configuration.
 - Core data model: `Trace`, `Span`, `ToolCall`, `Usage`, and `TraceStatus`.
 - `Agent` protocol, `AgentRun` model, and `CallableAgent` wrapper for
   framework-independent execution capture.
@@ -24,4 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reporting helpers for JSON and Markdown output.
 - Documentation: architecture, evaluation methodology, and roadmap.
 
-[Unreleased]: https://github.com/evalith/evalith/commits/main
+### Removed
+
+- GitHub Actions workflow, issue-form YAML, and the pre-commit configuration.
+  Quality checks are run manually with pytest, Ruff, and MyPy.
+
+[Unreleased]: https://github.com/Rachit931/evalith/commits/main

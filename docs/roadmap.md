@@ -14,7 +14,7 @@ not aspiration.
 | 4 | LLM-based evaluators and judge reliability | Not started |
 | 5 | Benchmarking and regression testing | Not started |
 | 6 | Framework adapters | Not started |
-| 7 | Reporting, observability, and CI integration | Not started |
+| 7 | Reporting and observability | Not started |
 
 ## Phase 1 — Core evaluation abstractions and trace schema
 
@@ -67,7 +67,7 @@ claim comparability they do not have.
 
 ## Phase 3 — Deterministic evaluators and tool-call evaluation
 
-**Goal:** broad, cheap, CI-safe metrics before any judge work.
+**Goal:** broad, cheap, deterministic metrics before any judge work.
 
 Delivered so far:
 
@@ -130,7 +130,7 @@ Planned:
 - Reliability metrics: pass@k, pass^k, flake rate, retry behaviour, variance.
 - Report comparison: per-metric deltas, per-example transitions
   (pass→fail, fail→pass), and significance-aware thresholds for noisy metrics.
-- Baseline storage and a regression gate suitable for CI.
+- Baseline storage and a regression gate suitable for automated checks.
 - Experiment metadata: agent version, model, prompt version, dataset hash, seed,
   environment.
 
@@ -159,7 +159,7 @@ Dependencies: Phase 2 capture conventions and the adapter registry. Risk: each
 framework's tracing model changes; adapters need version ranges and skip markers
 rather than tight pins in core.
 
-## Phase 7 — Reporting, observability, and CI integration
+## Phase 7 — Reporting and observability
 
 **Goal:** make reports useful to teams and pipelines, not only notebooks.
 
@@ -172,11 +172,11 @@ Remaining:
 
 - CLI: `evalith run`, `evalith validate`, `evalith compare`, `evalith report`.
 - Plugin entry points for evaluators, adapters, and reporters.
-- Report comparison CLI and GitHub Actions annotation output.
+- Report comparison CLI and structured output for downstream tooling.
 - HTML report with per-example drill-down.
 - Optional exporters (OpenTelemetry, provider observability platforms) behind
   extras.
-- JUnit XML output for CI test reporters.
+- JUnit XML output for test reporters.
 
 Dependencies: Phase 5 comparison semantics; Phase 1 result schema. Risk: the CLI
 can become a second public API. Commands should be thin wrappers over the Python
@@ -192,7 +192,7 @@ flowchart LR
     P3 --> P5[Phase 5<br/>Benchmarks and regression]
     P4 --> P5
     P2 --> P6[Phase 6<br/>Framework adapters]
-    P5 --> P7[Phase 7<br/>Reporting and CI]
+    P5 --> P7[Phase 7<br/>Reporting]
 ```
 
 - The trace schema gates everything; changing it later invalidates stored
@@ -227,5 +227,5 @@ flowchart LR
 
 A feature is complete when it has: typed implementation, unit tests including
 failure and inapplicable paths, documentation of its scoring semantics and
-limitations, an entry in `CHANGELOG.md`, and passing lint, type checks, and CI.
+limitations, an entry in `CHANGELOG.md`, and passing lint and type checks.
 Evaluators additionally require evidence in every result.
